@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block title %}Proyecto: {{ proyecto.nombre }}{% endblock %}
+
+{% block content %}
+<div class="mt-4">
+    <!-- Encabezado del Proyecto -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center">
+    <h2>{{ proyecto.nombre }}</h2>
+    <div>
+        <a href="{% url 'proyecto_editar' proyecto.id %}" class="btn btn-warning btn-sm">Editar</a>
+        <a href="{% url 'proyecto_eliminar' proyecto.id %}" class="btn btn-danger btn-sm">Eliminar</a>
+        <a href="{% url 'home' %}" class="btn btn-secondary btn-sm ms-2">Volver</a>
+    </div>
+</div>
+            <p class="lead text-muted">{{ proyecto.descripcion }}</p>
+        </div>
+    </div>
+
+    <!-- Sección de Tareas -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4>Tareas del Proyecto</h4>
+        <!-- Este botón lo conectaremos en el siguiente paso -->
+        <a href="{% url 'tarea_crear' proyecto.id %}" class="btn btn-primary">+ Nueva Tarea</a>
+    </div>
+
+    <div class="list-group">
+        {% if tareas %}
+            {% for tarea in tareas %}
+    <div class="list-group-item d-flex justify-content-between align-items-center">
+        <div>
+            <h6 class="mb-0">{{ tarea.titulo }}</h6>
+            <small class="text-muted">Fecha límite: {{ tarea.fecha_limite|default:"Sin fecha" }}</small>
+        </div>
+        <div class="d-flex align-items-center">
+            <!-- Badges de colores -->
+            {% if tarea.estado == 'Completada' %}
+                <span class="badge bg-success rounded-pill me-3">{{ tarea.estado }}</span>
+            {% elif tarea.estado == 'En Progreso' %}
+                <span class="badge bg-warning text-dark rounded-pill me-3">{{ tarea.estado }}</span>
+            {% else %}
+                <span class="badge bg-secondary rounded-pill me-3">{{ tarea.estado }}</span>
+            {% endif %}
+            
+            <!-- Botones de Editar y Eliminar Tarea -->
+            <a href="{% url 'tarea_editar' tarea.id %}" class="btn btn-sm btn-outline-warning me-1">✏️</a>
+            <a href="{% url 'tarea_eliminar' tarea.id %}" class="btn btn-sm btn-outline-danger">🗑️</a>
+        </div>
+    </div>
+{% endfor %}
+        {% else %}
+            <div class="alert alert-light border text-center" role="alert">
+                Este proyecto aún no tiene tareas.
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

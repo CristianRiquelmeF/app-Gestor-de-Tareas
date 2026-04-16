@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Registrarse - Gestor{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white text-center">
+                <h4>Crear una Cuenta</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <!-- Django genera los campos de usuario y contraseñas automáticamente -->
+                    {{ form.as_p }}
+                    
+                    <button type="submit" class="btn btn-success w-100 mt-3">Registrarme</button>
+                </form>
+                <div class="text-center mt-3">
+                    <small>¿Ya tienes cuenta? <a href="{% url 'login' %}">Inicia sesión aquí</a></small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
