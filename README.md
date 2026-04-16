@@ -57,6 +57,14 @@ web_app/                     # Carpeta raíz del proyecto
 Sigue estos pasos para levantar el proyecto en tu entorno local:
 
 ### 1. Clonar o descargar el proyecto
+
+Abre tu terminal y ejecuta los siguientes comandos para descargar el código y entrar a la carpeta del proyecto:
+
+```bash
+git clone https://github.com/CristianRiquelmeF/app-Gestor-de-Tareas.git
+cd app-Gestor-de-Tareas
+```
+
 Asegúrate de estar en el directorio raíz donde se encuentra el archivo `manage.py`.
 
 ### 2. Crear y activar un entorno virtual
